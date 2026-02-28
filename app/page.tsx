@@ -1,40 +1,34 @@
-"use client";
-import { useState } from "react";
+"use client"
+import { type ChangeEventHandler, useState } from 'react'
 
-export default function Page() {
-  const [count, setCount] = useState(5);
+const IndexPage = () => {
+  const [todo, setTodo] = useState('')
+  const [todos, setTodos] = useState([
+    { id: 1, content: 'Todo#1' },
+    { id: 2, content: 'Todo#2' },
+    { id: 3, content: 'Todo#3' },
+  ])
 
-  const addNumber = () => {
-    setCount(count + 1);
-  };
+  const handleTodoFormChanged: ChangeEventHandler<HTMLInputElement> = (event) => {
+    setTodo(event.target.value)
+  }
 
-  const subtractNumber = () => {
-    setCount(count - 1);
-  };
+  const addTodo = () => {
+    setTodos([{ id: todos.length + 1, content: todo}, ...todos])
+    setTodo('')
+  }
 
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="w-[200px] mt-10 flex flex-col mx-auto gap-4">
-        <div className="bg-blue-500 text-white text-center text-3xl py-3 rounded-xl">
-          {count}
-        </div>
-        <div className="flex justify-between gap-4">
-          <button
-            onClick={addNumber}
-            className="bg-blue-400 w-full py-2 rounded-xl text-xl"
-          >
-            +
-          </button>
-
-          <button
-            onClick={subtractNumber}
-            className="bg-blue-400 w-full py-2 rounded-xl text-xl"
-          >
-            -
-          </button>
-        </div>
-
-      </div>
-    </div>
-  );
+    <>
+      <input type="text" onChange={handleTodoFormChanged} value={todo} />
+      <button onClick={addTodo}>Add Todo</button>
+      <ul>
+        {
+          todos.map(todo => <li key={todo.id}>{todo.content}</li>)
+        }
+      </ul>
+    </>
+  )
 }
+
+export default IndexPage
